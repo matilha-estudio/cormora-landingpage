@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1500" viewBox="0 0 1920 1500" fill="none">
+  <defs>
+    <linearGradient id="s05g" x1="960" y1="0" x2="960" y2="1500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EDE9FE"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1500" fill="url(#s05g)"/>
+  <text x="960" y="740" text-anchor="middle" fill="#502E94" fill-opacity="0.35" font-family="system-ui,sans-serif" font-size="36" font-weight="600">Placeholder 1920×1500</text>
+  <text x="960" y="800" text-anchor="middle" fill="#502E94" fill-opacity="0.25" font-family="system-ui,sans-serif" font-size="22">Secção 05  parallax</text>
+</svg>

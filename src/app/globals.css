@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+:root {
+  /* Igual a `CORMORA_BRAND_BG` na hero / rodapé (`landing-sections.ts`) — evita branco no overscroll e à volta do conteúdo */
+  --background: #361f63;
+  --foreground: #18181b;
+  --cormora-section-lavender: rgba(207, 184, 252, 0.4);
+}
+
+/*
+ * Display de título alinhado ao bloco CTA do rodapé:
+ * text-3xl → sm:text-4xl → md:text-[2.5rem] + leading-tight (Raleway bold).
+ * Usar em rodapé (`.cormora-landing-display-title`) e títulos de secções 01–04 / placeholders.
+ */
+.cormora-landing-display-title,
+.cormora-section-title,
+.cormora-section-title-strict {
+  font-family: var(--font-raleway), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .cormora-landing-display-title,
+  .cormora-section-title,
+  .cormora-section-title-strict {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .cormora-landing-display-title,
+  .cormora-section-title,
+  .cormora-section-title-strict {
+    font-size: 2.5rem;
+    line-height: 1.25;
+  }
+}
+
+/*
+ * Corpo de texto alinhado ao rodapé (parágrafos «sobre» + copyright):
+ * text-sm / sm:text-base, leading-relaxed (~1.625).
+ */
+.cormora-landing-body,
+.cormora-section-lede {
+  font-family: var(--font-raleway), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .cormora-landing-body,
+  .cormora-section-lede {
+    font-size: 1rem;
+  }
+}
+
+.cormora-section-lede strong {
+  font-weight: 700;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #361f63;
+    --foreground: #18181b;
+  }
+}
+
+/* Alinhar fundo ao shell da landing e evitar “elastic” revelando outra cor */
+html {
+  background: var(--background);
+  overscroll-behavior-y: none;
+  overscroll-behavior-x: none;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overscroll-behavior-y: none;
+  overscroll-behavior-x: none;
+}
+
+/* Espaçador hero → Secção 1: altura extra em viewports estreitas (placeholders, sem overlap). */
+.cormora-s01-below-hero-spacer {
+  min-height: calc(0.6 * min(92vw, 480px) + clamp(2.75rem, 10vw, 4.5rem));
+  height: calc(0.6 * min(92vw, 480px) + clamp(2.75rem, 10vw, 4.5rem));
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cormora-s01-below-hero-spacer {
+    min-height: calc(0.6 * min(92vw, 480px) + 0.75rem);
+    height: calc(0.6 * min(92vw, 480px) + 0.75rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cormora-s01-below-hero-spacer {
+    min-height: calc(0.6 * min(92vw, 480px) + 2.5rem);
+    height: calc(0.6 * min(92vw, 480px) + 2.5rem);
+  }
+}
+
+/*
+ * Molduras de imagem em colunas: zoom na **moldura** (evita cortar o `img` com overflow + scale no filho).
+ */
+.cormora-col-image-grow {
+  transform-origin: center center;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cormora-col-image-grow:hover {
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cormora-col-image-grow {
+    transition: none;
+    will-change: auto;
+  }
+
+  .cormora-col-image-grow:hover {
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+  }
+}
+
+/*
+ * Secção 2 — stack desktop: hover expande à largura total do palco (GSAP grava inline em cada frame de scroll;
+ * `!important` garante preview acima do inline quando o utilizador passa o rato).
+ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cormora-s2 .cormora-s2-stack-layer:hover {
+    left: 50% !important;
+    top: 50% !important;
+    width: 100% !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    z-index: 80 !important;
+  }
+}
+
+/* Hero — decoração flutuante junto ao mockup (56×56 e cartão 400×126) */
+@keyframes cormora-hero-float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes cormora-hero-float-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -7px, 0);
+  }
+}
+
+.cormora-hero-float-soft {
+  animation-name: cormora-hero-float-soft;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.cormora-hero-float-drift {
+  animation-name: cormora-hero-float-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cormora-hero-float-soft,
+  .cormora-hero-float-drift {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+/* CTA primário — avião atravessa o botão (PrimaryCtaLink, fase «flying») */
+@keyframes cormora-cta-plane-across {
+  0% {
+    left: 0;
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    left: var(--cormora-cta-plane-end-left, calc(100% - 20px));
+    transform: translateY(-50%);
+    opacity: 1;
+  }
+}
+
+.cormora-cta-plane-flying {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  animation-name: cormora-cta-plane-across;
+  animation-duration: 0.55s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+  will-change: left, opacity;
+}
+
